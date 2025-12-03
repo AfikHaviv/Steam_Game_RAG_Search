@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+
+# Environment Variables
+.env
+
+# Database storage
+chromadb_data/
+
+# OS generated files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,157 @@
+/* Using Steam-like color palette */
+:root {
+    --bg-color: #1b2838;
+    --card-bg: #16202d;
+    --text-primary: #c7d5e0;
+    --text-secondary: #8f98a0;
+    --accent-blue: #66c0f4;
+    --accent-green: #a3cf06;
+    --accent-hover: #419dc9;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    margin: 0;
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 800px;
+    width: 100%;
+}
+
+/* Header Area */
+h1 {
+    text-align: center;
+    color: var(--accent-blue);
+    margin-bottom: 10px;
+    font-size: 2.5rem;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.subtitle {
+    text-align: center;
+    color: var(--text-secondary);
+    margin-bottom: 40px;
+    font-size: 1.1rem;
+}
+
+/* Search Box Area */
+.search-wrapper {
+    background: linear-gradient(135deg, rgba(42,71,94,1) 0%, rgba(27,40,56,1) 100%);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+    display: flex;
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+input[type="text"] {
+    flex-grow: 1;
+    padding: 15px;
+    font-size: 16px;
+    background-color: #0f1319;
+    border: 1px solid #3c4b5d;
+    color: white;
+    border-radius: 4px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+input[type="text"]:focus {
+    border-color: var(--accent-blue);
+}
+
+button {
+    padding: 0 30px;
+    background-color: var(--accent-blue);
+    border: none;
+    color: var(--bg-color);
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.2s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+button:hover {
+    background-color: var(--accent-hover);
+    transform: translateY(-1px);
+}
+
+/* Results Area */
+#results {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.result-card {
+    background-color: var(--card-bg);
+    border-left: 4px solid var(--accent-blue);
+    padding: 20px;
+    border-radius: 4px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    opacity: 0; /* For animation */
+    animation: slideIn 0.4s ease-out forwards;
+}
+
+/* Metadata Header inside card */
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #2a475e;
+}
+
+.game-title {
+    font-size: 1.2rem;
+    color: white;
+    font-weight: bold;
+}
+
+.score-badge {
+    background-color: rgba(163, 207, 6, 0.1);
+    color: var(--accent-green);
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.9em;
+    font-weight: bold;
+    border: 1px solid rgba(163, 207, 6, 0.3);
+}
+
+/* The actual text content */
+.card-content {
+    line-height: 1.6;
+    white-space: pre-wrap; /* Preserve formatting */
+}
+
+/* Highlight keywords in text */
+.label {
+    color: var(--accent-blue);
+    font-weight: bold;
+}
+
+/* Loading State */
+.loading {
+    text-align: center;
+    color: var(--text-secondary);
+    font-style: italic;
+    margin-top: 20px;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
